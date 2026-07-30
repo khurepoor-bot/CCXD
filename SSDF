@@ -1,0 +1,57 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- ค่าเริ่มต้น
+local defaultWalkSpeed = 16
+local defaultJumpPower = 50
+
+-- สร้าง ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "TestUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 140)
+frame.Position = UDim2.new(0, 20, 0.5, -70)
+frame.Parent = gui
+
+-- ปุ่มวิ่งเร็ว
+local speedButton = Instance.new("TextButton")
+speedButton.Size = UDim2.new(1, -20, 0, 40)
+speedButton.Position = UDim2.new(0, 10, 0, 10)
+speedButton.Text = "Speed: OFF"
+speedButton.Parent = frame
+
+local speedOn = false
+speedButton.MouseButton1Click:Connect(function()
+	speedOn = not speedOn
+	if speedOn then
+		humanoid.WalkSpeed = 50
+		speedButton.Text = "Speed: ON"
+	else
+		humanoid.WalkSpeed = defaultWalkSpeed
+		speedButton.Text = "Speed: OFF"
+	end
+end)
+
+-- ปุ่มกระโดดสูง
+local jumpButton = Instance.new("TextButton")
+jumpButton.Size = UDim2.new(1, -20, 0, 40)
+jumpButton.Position = UDim2.new(0, 10, 0, 60)
+jumpButton.Text = "Jump: OFF"
+jumpButton.Parent = frame
+
+local jumpOn = false
+jumpButton.MouseButton1Click:Connect(function()
+	jumpOn = not jumpOn
+	if jumpOn then
+		humanoid.JumpPower = 100
+		jumpButton.Text = "Jump: ON"
+	else
+		humanoid.JumpPower = defaultJumpPower
+		jumpButton.Text = "Jump: OFF"
+	end
+end)
